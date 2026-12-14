@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cutroom · Podcast to shorts</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="workspace">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Cutroom home"
+          ><span class="brand-icon">◧</span>cutroom<span class="brand-tag"
+            >LOCAL STUDIO</span
+          ></a
+        >
+        <div class="project-identity">
+          <span class="project-dot"></span
+          ><span id="project-title">Podcast to shorts</span
+          ><span class="separator">/</span><span class="muted">Editing</span>
+        </div>
+        <div class="top-actions">
+          <span class="save-state" id="save-state">Local project</span
+          ><button
+            class="button subtle"
+            data-testid="import-open"
+            id="import-open"
+          >
+            ＋ Import source</button
+          ><button
+            class="button accent"
+            data-testid="export-button"
+            id="export-button"
+          >
+            <span>↗</span> Export short
+          </button>
+        </div>
+      </header>
+      <aside class="library panel">
+        <div class="panel-heading">
+          <span>Project library</span><span class="mini-label">01</span>
+        </div>
+        <div class="library-navigation">
+          <button class="library-nav active">
+            ▣ <span>Media & clips</span><span id="clip-count">0</span>
+          </button>
+        </div>
+        <div class="section-eyebrow">SOURCE FOOTAGE</div>
+        <div class="source-card" id="source-card">
+          <div class="source-thumbnail" id="source-thumbnail">
+            <span class="source-play">▶</span
+            ><span class="source-duration" id="source-duration">—</span>
+          </div>
+          <div class="source-label" id="source-name">Import a podcast</div>
+          <div class="source-meta" id="source-meta">
+            Original video · local source
+          </div>
+        </div>
+        <div class="clip-section-heading">
+          <div class="section-eyebrow">YOUR SELECTIONS</div>
+          <span class="selection-count" id="selection-count">0</span
+          ><button
+            class="icon-button"
+            id="add-clip"
+            data-testid="add-clip"
+            title="Add a clip"
+            aria-label="Add a clip"
+          >
+            ＋
+          </button>
+        </div>
+        <div class="clip-list" id="clip-list">
+          <div class="empty-list">Your selected moments will appear here.</div>
+        </div>
+        <div class="library-footer">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Everything stays local</strong
+            ><span>Original speech. Your edit.</span>
+          </div>
+          <span>⌁</span>
+        </div>
+      </aside>
+      <main class="viewer-panel panel">
+        <div class="viewer-heading">
+          <div class="viewer-tabs">
+            <button class="active">Preview</button
+            ><button id="source-view-button">Source</button>
+          </div>
+          <div class="viewer-spec">
+            <span class="status-dot"></span
+            ><span id="viewer-spec">1080 × 1920</span
+            ><span class="spec-pill">9:16</span>
+          </div>
+        </div>
+        <div class="viewer-stage" id="viewer-stage">
+          <div class="stage-guides">
+            <span>VERTICAL COMPOSITION</span><span>SAFE AREA</span>
+          </div>
+          <div class="video-frame" id="video-frame">
+            <video
+              id="source-video"
+              data-testid="preview-video"
+              preload="metadata"
+              playsinline
+            ></video>
+            <div class="frame-shade"></div>
+            <div class="preview-hook" id="preview-hook">
+              <div class="video-kicker" id="video-kicker">
+                <span class="video-kicker-line"></span
+                ><span id="preview-kicker">YOUR SELECTED MOMENT</span>
+              </div>
+              <div class="video-title" id="preview-title"></div>
+            </div>
+            <div class="video-caption" id="video-caption"></div>
+            <div class="video-credit" id="video-credit"></div>
+            <div class="empty-preview" id="empty-preview">
+              <span>◧</span
+              ><strong>A long conversation.<br />A moment worth keeping.</strong
+              ><span>Import your source to begin.</span>
+            </div>
+          </div>
+          <button
+            class="stage-expand icon-button"
+            id="expand-button"
+            title="Expand preview"
+          >
+            ⛶
+          </button>
+        </div>
+        <div class="transport">
+          <span class="transport-label" id="selected-label"
+            >NO CLIP SELECTED</span
+          >
+          <div class="transport-center">
+            <button class="icon-button" id="back-button" title="Back 5 seconds">
+              ↶</button
+            ><button
+              class="play-button"
+              data-testid="play-button"
+              id="play-button"
+              title="Play or pause"
+            >
+              ▶</button
+            ><button
+              class="icon-button"
+              id="forward-button"
+              title="Forward 5 seconds"
+            >
+              ↷
+            </button>
+          </div>
+          <div class="timecodes">
+            <span id="current-time">00:00.00</span
+            ><span class="timecode-divider">/</span
+            ><span id="clip-duration">00:00.00</span
+            ><button class="icon-button" id="mute-button" title="Mute preview">
+              ◖))
+            </button>
+          </div>
+        </div>
+      </main>
+      <aside class="inspector panel">
+        <div class="panel-heading">
+          <span>Clip inspector</span><span class="inspector-icon">☷</span>
+        </div>
+        <div class="inspector-body">
+          <div class="section-eyebrow">SELECTED MOMENT</div>
+          <input
+            class="title-input"
+            id="clip-title"
+            maxlength="96"
+            data-testid="clip-title"
+            placeholder="Select a clip"
+            aria-label="Clip title"
+          />
+          <label class="field-label"
+            >Source range <span id="range-duration">—</span></label
+          >
+          <div class="range-fields">
+            <label
+              ><span>IN</span
+              ><input
+                id="clip-in"
+                data-testid="clip-in"
+                type="number"
+                step="0.1"
+                min="0"
+                aria-label="Clip in seconds" /></label
+            ><span>→</span
+            ><label
+              ><span>OUT</span
+              ><input
+                id="clip-out"
+                data-testid="clip-out"
+                type="number"
+                step="0.1"
+                min="0"
+                aria-label="Clip out seconds"
+            /></label>
+          </div>
+          <div class="divider"></div>
+          <div class="section-eyebrow">REFRAME</div>
+          <label class="field-label"
+            >Format <span>Shorts · Reels · TikTok</span></label
+          >
+          <div class="format-switch">
+            <button class="active" data-format="portrait">
+              ▯ <span>9:16</span></button
+            ><button
+              data-format="square"
+              disabled
+              title="Exports use the vertical shorts format"
+            >
+              □ <span>1:1</span></button
+            ><button
+              data-format="landscape"
+              disabled
+              title="Exports use the vertical shorts format"
+            >
+              ▭ <span>16:9</span>
+            </button>
+          </div>
+          <label class="field-label" for="fit-mode">Speaker framing</label
+          ><select id="fit-mode" data-testid="fit-mode">
+            <option value="auto">Automatic · face tracking</option>
+            <option value="manual">Manual · choose position</option>
+            <option value="contain">Keep full frame · letterbox</option>
+          </select>
+          <label class="field-label" for="crop-x"
+            >Horizontal position <span id="crop-value">50%</span></label
+          ><input
+            type="range"
+            id="crop-x"
+            data-testid="crop-x"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Horizontal crop position"
+          />
+          <div class="slider-labels">
+            <span>Left speaker</span><span>Right speaker</span>
+          </div>
+          <div class="divider"></div>
+          <div class="caption-heading">
+            <div>
+              <div class="section-eyebrow">CAPTIONS</div>
+              <div class="caption-subtitle">Keep every word readable.</div>
+            </div>
+            <label class="toggle"
+              ><input
+                type="checkbox"
+                id="captions-toggle"
+                data-testid="captions-toggle"
+                aria-label="Enable source captions"
+                checked /><span></span
+            ></label>
+          </div>
+          <div class="caption-style-card" id="caption-style-card">
+            <span>THE <mark>GOOD</mark> PART.</span>
+            <div>Source-timed karaoke<span class="tiny-check">✓</span></div>
+          </div>
+          <div class="preview-note" id="caption-note">
+            Captions use the source transcript when available.
+          </div>
+          <div class="divider"></div>
+          <div class="section-eyebrow">TEXT PLACEMENT</div>
+          <label class="field-label" for="title-y"
+            >Opening title <span id="title-y-value">200 px</span></label
+          ><input
+            type="range"
+            id="title-y"
+            data-testid="title-y"
+            min="80"
+            max="1480"
+            step="1"
+            value="200"
+            aria-label="Opening title vertical position"
+          /><label class="field-label" for="caption-y"
+            >Caption position <span id="caption-y-value">1168 px</span></label
+          ><input
+            type="range"
+            id="caption-y"
+            data-testid="caption-y"
+            min="100"
+            max="1660"
+            step="1"
+            value="1168"
+            aria-label="Caption vertical position"
+          />
+          <div class="preview-note">
+            Place text clear of faces. Positions match the 1080 × 1920 export.
+          </div>
+          <div class="divider"></div>
+          <div class="section-eyebrow">EXPORT SETTINGS</div>
+          <div class="setting-row">
+            <span>Resolution</span
+            ><strong id="export-resolution">1080 × 1920</strong>
+          </div>
+          <div class="setting-row">
+            <span>Codec</span><strong>H.264 · MP4</strong>
+          </div>
+          <div class="setting-row">
+            <span>Audio</span><strong>Original podcast</strong>
+          </div>
+          <button
+            class="button full-width"
+            id="save-button"
+            data-testid="save-button"
+          >
+            Save clip changes <span>⌘ S</span></button
+          ><button
+            class="button full-width subtle"
+            id="remove-clip"
+            data-testid="remove-clip"
+            style="margin-top: 8px"
+          >
+            Remove selected clip
+          </button>
+          <div
+            class="export-status"
+            id="export-status"
+            aria-live="polite"
+          ></div>
+          <div class="export-list" id="export-list"></div>
+        </div>
+      </aside>
+      <section class="timeline panel">
+        <div class="timeline-toolbar">
+          <div>
+            <strong>Timeline</strong
+            ><span class="timeline-project-name" id="timeline-project-name"
+              >Selected clip</span
+            >
+          </div>
+          <div class="timeline-tools">
+            <span class="magnetic"
+              ><span class="status-dot"></span>Clip boundaries</span
+            ><button class="icon-button" id="timeline-minus" title="Zoom out">
+              −</button
+            ><span id="zoom-label">100%</span
+            ><button class="icon-button" id="timeline-plus" title="Zoom in">
+              ＋
+            </button>
+          </div>
+        </div>
+        <div class="timeline-scroll" id="timeline-scroll">
+          <div class="timeline-track-labels">
+            <span>TIME</span>
+            <div>▣ <span>Picture</span></div>
+            <div>♫ <span>Original audio</span></div>
+            <div>CC <span>Captions</span></div>
+          </div>
+          <div class="timeline-content" id="timeline-content">
+            <div class="ruler" id="timeline-ruler"></div>
+            <div class="picture-track" id="picture-track">
+              <span class="track-handle left"></span
+              ><span id="picture-track-label">Select a moment</span
+              ><span class="track-handle right"></span>
+            </div>
+            <div class="audio-track" id="audio-track">
+              <canvas id="waveform"></canvas
+              ><span class="audio-track-label" id="audio-track-label"
+                >Original audio</span
+              >
+            </div>
+            <div class="caption-track" id="caption-track"></div>
+            <div class="playhead" id="playhead"><div></div></div>
+          </div>
+        </div>
+        <div class="timeline-footer">
+          <span id="source-attribution">No source loaded</span
+          ><span>Space to play <kbd>←</kbd> <kbd>→</kbd> to seek</span
+          ><span id="timeline-footer-duration">—</span>
+        </div>
+      </section>
+      <section class="transcript panel">
+        <div class="panel-heading">
+          <span>Transcript</span
+          ><span class="mini-label" id="transcript-label">SOURCE CAPTIONS</span>
+        </div>
+        <div class="transcript-content" id="transcript-content">
+          <span class="muted">Select a clip to view its source captions.</span>
+        </div>
+      </section>
+    </div>
+    <dialog id="import-dialog">
+      <form id="import-form">
+        <button
+          type="button"
+          class="dialog-close icon-button"
+          id="import-close"
+        >
+          ×
+        </button>
+        <div class="section-eyebrow">ADD TO YOUR LIBRARY</div>
+        <h1>Bring the conversation in.</h1>
+        <p>
+          Import a YouTube video or a file from your computer. Start with the
+          suggested ranges, then choose the moments you want to keep.
+        </p>
+        <label class="field-label" for="source-url">YouTube URL</label
+        ><input
+          type="url"
+          id="source-url"
+          data-testid="source-url"
+          placeholder="https://www.youtube.com/watch?v=…"
+        /><label class="field-label" for="source-file"
+          >Or choose a video file</label
+        ><input type="file" id="source-file" accept="video/*" /><button
+          class="button accent full-width"
+          type="submit"
+          data-testid="import-submit"
+        >
+          Import source <span>↗</span>
+        </button>
+        <div class="import-message" id="import-message"></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

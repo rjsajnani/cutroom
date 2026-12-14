@@ -1,0 +1,6 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.20,<1
+yt-dlp>=2026.12.12
+opencv-python-headless>=4.10,<5
+numpy>=2,<3
